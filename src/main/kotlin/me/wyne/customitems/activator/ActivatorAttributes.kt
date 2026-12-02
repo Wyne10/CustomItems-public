@@ -47,7 +47,6 @@ internal fun registerActivatorAttributes(registry: FactoryRegistry<ActivatorAttr
     registry.register("set-custom-block") { key, config -> SetCustomBlockAttribute(key, config.getString(key)!!) }
     registry.register("call-entity-damage", CallEntityDamageAttribute.Factory)
     registry.register("cause-entity-damage", CauseEntityDamageAttribute.Factory)
-    registry.register("create-aoe", CreateAoeAttribute.Factory)
     registry.register("locate-compass", CompassLocatorAttribute.Factory)
     registry.register("set-item-amount") { key, config -> ItemAmountAttribute(key, config.getIntOperation(key)) }
     registry.register("set-item-durability") { key, config -> ItemDurabilityAttribute(key, config.getIntOperation(key)) }

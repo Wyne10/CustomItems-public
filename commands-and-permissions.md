@@ -23,7 +23,7 @@ description: >-
 
 Re-reads everything under `plugins/CustomItems/` and rebinds items to their activators. Items added, changed or deleted while the server runs take effect immediately; Bukkit listeners are not registered a second time, so nothing fires twice.
 
-One thing does not survive a reload: the plugin's cooldowns, which are rebuilt empty, so an item on a long cooldown becomes usable again. Stacks in players' inventories are untouched—they keep their key and pick up the new definition the next time they're used. Placed custom blocks and any area of effect currently running carry on as they were.
+One thing does not survive a reload: the plugin's cooldowns, which are rebuilt empty, so an item on a long cooldown becomes usable again. Stacks in players' inventories are untouched—they keep their key and pick up the new definition the next time they're used. Placed custom blocks carry on as they were.
 
 ### `/ci give`
 

@@ -4,7 +4,6 @@ import me.wyne.wutils.common.comparator.DoubleComparator
 import me.wyne.wutils.common.comparator.IntComparator
 import me.wyne.wutils.common.kotlin.player.currentExp
 import me.wyne.customitems.activator.attribute.clampToInt
-import me.wyne.customitems.aoe.AoeManager
 import me.wyne.customitems.item.CustomItem
 import me.wyne.customitems.worldguard.RegionPatterns
 import me.wyne.customitems.worldguard.regionsAt
@@ -115,19 +114,6 @@ class InBiomeCondition(key: String, biomes: Set<Biome>) : ActivatorCondition<Set
 class InWorldCondition(key: String, worlds: Set<World>) : ActivatorCondition<Set<World>>(key, worlds) {
     override fun isApplicable(event: Event, player: Player, customItem: CustomItem, item: ItemStack): Boolean =
         player.location.world in value
-}
-
-class WithinAoeCondition(key: String, aoeKeys: Set<String>) : ActivatorCondition<Set<String>>(key, aoeKeys) {
-    override fun isApplicable(event: Event, player: Player, customItem: CustomItem, item: ItemStack): Boolean =
-        value.flatMap { AoeManager.instance.getAoe(it) }
-            .any { it.bounds.contains(player) }
-}
-
-class AoeAffectedCondition(key: String, aoeKeys: Set<String>) : ActivatorCondition<Set<String>>(key, aoeKeys) {
-    override fun isApplicable(event: Event, player: Player, customItem: CustomItem, item: ItemStack): Boolean =
-        value.flatMap { AoeManager.instance.getAoe(it) }
-            .filter { it.owner != player }
-            .any { it.bounds.contains(player) }
 }
 
 class WithinRegionCondition(key: String, patterns: RegionPatterns) : ActivatorCondition<RegionPatterns>(key, patterns) {

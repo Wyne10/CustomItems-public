@@ -1,18 +1,8 @@
 package me.wyne.customitems.activator.attribute
 
-import me.wyne.wutils.animation.data.AnimationParticle
-import me.wyne.wutils.animation.runnable.ParticleArray
 import me.wyne.wutils.common.Args
-import me.wyne.wutils.common.kotlin.config.deep
-import me.wyne.wutils.common.kotlin.config.getMillis
-import me.wyne.wutils.common.range.LocationRange
-import me.wyne.wutils.common.range.iterator.VectorRangeEdgeIterator
-import me.wyne.wutils.config.configurables.animation.attribute.AnimationParticleAttribute
 import me.wyne.customitems.activator.ActivatorAttribute
-import me.wyne.customitems.aoe.AoeManager
-import me.wyne.customitems.aoe.AreaOfEffect
 import me.wyne.customitems.api.spi.CompositeConfigFactory
-import me.wyne.customitems.api.spi.ConfigFactory
 import me.wyne.customitems.block.CustomBlockManager
 import me.wyne.customitems.item.CustomItem
 import me.wyne.customitems.item.CustomItemManager
@@ -80,45 +70,6 @@ open class CallEntityDamageAttribute(
                 key,
                 runCatching { EntityDamageEvent.DamageCause.valueOf(args.get(0, "ENTITY_ATTACK")) }.getOrDefault(EntityDamageEvent.DamageCause.ENTITY_ATTACK),
                 args.get(1, "0.0").toDouble()
-            )
-        }
-    }
-}
-
-class CreateAoeAttribute(
-    key: String,
-    aoeKey: String,
-    private val radius: Double,
-    private val durationMillis: Long,
-    private val particle: AnimationParticle?
-) : ActivatorAttribute<String>(key, aoeKey) {
-    override fun apply(event: Event, player: Player, customItem: CustomItem, item: ItemStack) {
-        val bounds = LocationRange(player.location, radius)
-        val renderer = if (particle != null) ParticleArray(player.world,
-            VectorRangeEdgeIterator(bounds, 1.0).asSequence().toSet(), particle) else null
-        AoeManager.instance.startAoe(
-            AreaOfEffect(
-                value,
-                player,
-                durationMillis,
-                bounds,
-                renderer
-            )
-        )
-    }
-
-    object Factory : ConfigFactory<CreateAoeAttribute> {
-        override fun create(key: String, config: ConfigurationSection): CreateAoeAttribute {
-            val section = config.deep(key)
-            return CreateAoeAttribute(
-                key,
-                section.getString("key")!!,
-                section.getDouble("radius"),
-                section.getMillis("duration"),
-                AnimationParticleAttribute.Factory().fromSection(
-                    "particle",
-                    requireNotNull(section.getConfigurationSection("particle")) { "'create-aoe' requires a 'particle' section" }
-                ).value
             )
         }
     }

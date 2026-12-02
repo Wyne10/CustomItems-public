@@ -34,7 +34,7 @@ activators:
 
 Carry that skull, hit another player, and two percent of the time you regenerate. The item can't be placed as a block. It survives being renamed, enchanted, stacked and stored, because every stack is tagged with the item's key.
 
-The file is built out of a fixed set of sections—[`restrictions`](writing-an-item.md#restrictions), [`activators`](writing-an-item.md#activators), [`block`](writing-an-item.md#block) and [`cooldowns`](writing-an-item.md#cooldowns)—filled with keys from a vocabulary of eighteen activators, eighteen restrictions, nine block behaviours, thirty-five effects and sixty-one conditions. [Writing an item](writing-an-item.md) walks through it; the [Item reference](item-reference.md) lists every key.
+The file is built out of a fixed set of sections—[`restrictions`](writing-an-item.md#restrictions), [`activators`](writing-an-item.md#activators), [`block`](writing-an-item.md#block) and [`cooldowns`](writing-an-item.md#cooldowns)—filled with keys from a vocabulary of seventeen activators, eighteen restrictions, nine block behaviours, thirty-four effects and fifty-four conditions. [Writing an item](writing-an-item.md) walks through it; the [Item reference](item-reference.md) lists every key.
 
 ## The vocabulary is code
 

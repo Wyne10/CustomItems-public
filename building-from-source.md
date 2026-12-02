@@ -53,7 +53,7 @@ Nothing in `api` may reference WUtils, because WUtils is relocated into the plug
 
 This downloads Paper 1.16.5 along with CommandAPI, LuckPerms, PlaceholderAPI, ProtocolLib, NBT-API, ViaVersion, ViaBackwards and the sibling plugins CustomItems talks to, then starts a server in `run/` with the freshly built plugin installed. Add `-Pdebug=true` to run on 1.19.4 instead, with relocation off.
 
-The shipped sample items are unpacked into `run/plugins/CustomItems/item/` on the first start—thirty-six of them, exercising most of the vocabulary. `/ci give @s <key>` is the fastest way to try one.
+The shipped sample items are unpacked into `run/plugins/CustomItems/item/` on the first start—thirty-five of them, exercising most of the vocabulary. `/ci give @s <key>` is the fastest way to try one.
 
 {% hint style="info" %}
 `logLevel: DEBUG` in `run/plugins/CustomItems/config.yml` makes the server log every item key as it loads, which is what you want when checking whether a change broke anything.

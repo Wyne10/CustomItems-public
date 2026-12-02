@@ -43,7 +43,6 @@ Each key opens a section of [conditions](item-reference.md#activator-conditions)
 | `player-move`              | The player moves to a different block. Position changes only, not look direction.                       |
 | `player-command`           | The player runs a command.                                                                              |
 | `player-drop-item`         | The player drops an item. Fires for the dropped stack itself, so `identifier` is ignored.               |
-| `aoe-finish`               | An [area of effect](item-reference.md#entities-and-the-world) expires. Fires once per player inside it. |
 
 Activators run at `HIGH` priority and ignore already-cancelled events, except `right-click`, which also sees cancelled ones since this event doesn't work on air clicks otherwise.
 
@@ -64,7 +63,7 @@ The value of the `identifier` key inside an activator.
 
 Every condition in an activator's section has to pass before any effect runs. A condition that has nothing to say about the event that fired—an item-consumption condition on a right-click, say—is skipped rather than failed.
 
-Ten of these have a `not-` twin that inverts the verdict: `not-is-target-block`, `not-is-on-block`, `not-is-in-biome`, `not-is-in-world`, `not-is-within-aoe`, `block-not-is-within-aoe`, `not-is-aoe-affected`, `not-is-within-region`, `not-is-within-top-region`, `not-has-block-meta`.
+Seven of these have a `not-` twin that inverts the verdict: `not-is-target-block`, `not-is-on-block`, `not-is-in-biome`, `not-is-in-world`, `not-is-within-region`, `not-is-within-top-region`, `not-has-block-meta`.
 
 ### Player state
 
@@ -151,15 +150,6 @@ Region names are matched as regular expressions, not literally. A plain name lik
 | `is-dropped-item-custom`  | flag  | The dropped item is this custom item.                                 |
 | `command-whitelist`       | list  | The command the player typed contains one of these strings.           |
 
-### Areas of effect
-
-| Key                   | Value | Passes when                                                                         |
-| --------------------- | ----- | ----------------------------------------------------------------------------------- |
-| `is-within-aoe`       | list  | The player stands inside an active area with one of these keys, whoever started it. |
-| `block-is-within-aoe` | list  | The block the event is about is inside one of them.                                 |
-| `is-aoe-affected`     | list  | The player stands inside one of them that somebody **else** started.                |
-| `is-aoe-finished`     | list  | The `aoe-finish` event is about one of these keys.                                  |
-
 ## Activator attributes
 
 The effects. They run in the order below, whatever order you write them in—which is how `set-item-amount` and `damage-item` reliably happen before `update-view` re-renders the lore.
@@ -233,7 +223,6 @@ Both message keys receive `<key>`, this item's key, so one language entry can se
 | `force`               | section   | Pushes the player, by `radius`, `velocity` and an `offset` vector.                           |
 | `relative-force`      | section   | The same, relative to the player's facing.                                                   |
 | `force-field`         | section   | Pushes every _other_ player away from a point near the player.                               |
-| `create-aoe`          | section   | Starts an area of effect—`key`, `radius`, `duration` and a `particle` section.               |
 | `locate-compass`      | section   | Points a compass at a matching structure or region. Compasses only.                          |
 
 ## Restrictions

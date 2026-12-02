@@ -3,7 +3,6 @@ package me.wyne.customitems.activator
 import com.destroystokyo.paper.event.player.PlayerLaunchProjectileEvent
 import me.wyne.customitems.api.spi.ActivatorType
 import me.wyne.customitems.api.spi.InstanceRegistry
-import me.wyne.customitems.aoe.event.AoeFinishEvent
 import org.bukkit.entity.Player
 import org.bukkit.entity.Projectile
 import org.bukkit.event.EventHandler
@@ -39,7 +38,6 @@ internal fun registerActivatorTypes(registry: InstanceRegistry<ActivatorType>) {
     registry.register(PlayerResurrectActivator)
     registry.register(PlayerMoveActivator)
     registry.register(PlayerCommandActivator)
-    registry.register(AoeFinishActivator)
     registry.register(PlayerDropItemActivator)
     registry.register(PlayerDeathActivator)
 }
@@ -157,13 +155,6 @@ object PlayerCommandActivator : ActivatorType("player-command") {
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
     fun onCommand(event: PlayerCommandPreprocessEvent) {
         dispatch(event, event.player)
-    }
-}
-
-object AoeFinishActivator : ActivatorType("aoe-finish") {
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
-    fun onAoeFinish(event: AoeFinishEvent) {
-        event.areaOfEffect.getWithin().forEach { dispatch(event, it) }
     }
 }
 

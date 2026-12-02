@@ -43,13 +43,9 @@ internal fun registerActivatorConditions(registry: FactoryRegistry<ActivatorCond
     registry.registerInvertible("is-on-block") { key, config -> OnBlockCondition(key, config.getEnumSet<Material>(key)) }
     registry.registerInvertible("is-in-biome") { key, config -> InBiomeCondition(key, config.getEnumSet<Biome>(key)) }
     registry.registerInvertible("is-in-world") { key, config -> InWorldCondition(key, config.getStringList(key).mapNotNull { Bukkit.getWorld(it) }.toSet()) }
-    registry.registerInvertible("is-within-aoe") { key, config -> WithinAoeCondition(key, config.getStringList(key).toSet()) }
-    registry.registerInvertible("block-is-within-aoe", notKey = "block-not-is-within-aoe") { key, config -> BlockWithinAoeCondition(key, config.getStringList(key).toSet()) }
-    registry.registerInvertible("is-aoe-affected") { key, config -> AoeAffectedCondition(key, config.getStringList(key).toSet()) }
     registry.registerInvertible("is-within-region") { key, config -> WithinRegionCondition(key, RegionPatterns.of(config.getStringList(key))) }
     registry.registerInvertible("is-within-top-region") { key, config -> WithinTopRegionCondition(key, RegionPatterns.of(config.getStringList(key))) }
     registry.register("is-pvp") { key, config -> PvpCondition(key, config.getBoolean(key)) }
-    registry.register("is-aoe-finished") { key, config -> AoeFinishConditions(key, config.getStringList(key).toSet()) }
     registry.register("is-weather") { key, config -> WeatherCondition(key, config.getEnumSet<Weather>(key)) }
     registry.register("is-day-time") { key, config -> DayTimeCondition(key, config.getIntComparator(key)) }
     registry.register("is-item-durability") { key, config -> ItemDurabilityCondition(key, config.getIntComparator(key)) }
