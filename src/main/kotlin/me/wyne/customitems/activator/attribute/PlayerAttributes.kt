@@ -25,8 +25,18 @@ class LevelStealAttribute(
     override fun apply(event: Event, player: Player, customItem: CustomItem, item: ItemStack) {
         event as PlayerDeathEvent
         val killedPlayer = event.entity
-        val toSteal = killedPlayer.level * value
-        player.level += toSteal.toInt()
+        val killer = killedPlayer.killer ?: return
+
+        val retainedLevel = if (event.keepLevel) killedPlayer.level else event.newLevel
+        val toSteal = (killedPlayer.level * value).toInt().coerceAtMost(retainedLevel)
+        if (toSteal <= 0) return
+
+        killer.level += toSteal
+        if (event.keepLevel) {
+            killedPlayer.level = (killedPlayer.level - toSteal).coerceAtLeast(0)
+        } else {
+            event.newLevel = (event.newLevel - toSteal).coerceAtLeast(0)
+        }
     }
 }
 
