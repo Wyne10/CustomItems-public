@@ -1,34 +1,15 @@
 package me.wyne.customitems.activator.attribute
 
 import me.wyne.wutils.common.location.LocationUtils
-import me.wyne.wutils.common.scheduler.Schedulers
-import me.wyne.wutils.animation.data.AnimationParticle
-import me.wyne.wutils.animation.runnable.ParticleMap
 import me.wyne.wutils.common.Args
-import me.wyne.wutils.common.Ticks
 import me.wyne.wutils.common.config.ConfigUtils
-import me.wyne.wutils.common.duration.Durations.getMillis
-import me.wyne.wutils.common.event.RegisterableListener
-import me.wyne.wutils.common.kotlin.config.getMillis
-import me.wyne.wutils.common.range.iterator.CircleEdgeIterator
 import me.wyne.wutils.common.vector.VectorUtils
-import me.wyne.wutils.config.configurables.ItemConfigurable
-import me.wyne.wutils.config.configurables.attribute.ImmutableAttributeContainer
-import me.wyne.wutils.config.configurables.item.attribute.EnchantmentAttribute
-import me.wyne.wutils.config.configurables.item.attribute.MaterialAttribute
 import me.wyne.customitems.activator.ActivatorAttribute
 import me.wyne.customitems.api.spi.CompositeConfigFactory
 import me.wyne.customitems.item.CustomItem
-import me.wyne.customitems.spi.Registries
-import org.bukkit.Material
-import org.bukkit.Particle
 import org.bukkit.configuration.ConfigurationSection
-import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 import org.bukkit.event.Event
-import org.bukkit.event.EventHandler
-import org.bukkit.event.player.PlayerQuitEvent
-import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
 import org.bukkit.util.Vector
 
