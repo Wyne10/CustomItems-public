@@ -7,6 +7,7 @@ import me.wyne.wutils.i18n.kotlin.legacy
 import me.wyne.wutils.i18n.kotlin.plainText
 import me.wyne.customitems.api.spi.InstanceRegistry
 import me.wyne.customitems.api.spi.RestrictionType
+import me.wyne.wutils.i18n.kotlin.legacySection
 import org.bukkit.Keyed
 import org.bukkit.NamespacedKey
 import org.bukkit.configuration.ConfigurationSection
@@ -138,7 +139,7 @@ object StorageTitleRestriction : RestrictionType<Regex>("cancel-storage-title") 
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
     fun onClick(event: InventoryClickEvent) {
-        val title = event.view.title.legacy.plainText
+        val title = event.view.title.legacySection.plainText
         forEachBinding { item, regex ->
             if (!regex.matches(title)) return@forEachBinding
             event.getAffectedItems().forEach { cancel(event, item, it) }

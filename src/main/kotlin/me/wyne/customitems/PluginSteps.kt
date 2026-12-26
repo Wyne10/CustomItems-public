@@ -151,7 +151,7 @@ object InitializeLoader : PluginStep<CustomItems> {
 object Load : PluginStep<CustomItems> {
     override fun run(plugin: CustomItems) {
         LoadJson.run(plugin)
-        Schedulers.sync().runLater({ LoadItems.run(plugin) }, 1)
+        Schedulers.sync().execute { LoadItems.run(plugin) }
     }
 }
 
